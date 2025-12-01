@@ -24,6 +24,18 @@ app.get("/api/hello", function (req, res) {
   res.json({greeting: 'hello API'});
 });
 
+app.get("/api/:date", function (req, res) {
+  console.log(req.params.date);
+  var aDate = new Date(req.params.date);
+  console.log(aDate.toString());
+  res.json({unix: aDate.getTime(), utc: aDate.toUTCString()});
+});
+app.get("/api", function (req, res) {
+  var aDate = new Date();
+  console.log(aDate.toString());
+  res.json({unix: aDate.getTime(), utc: aDate.toUTCString()});
+});
+
 
 
 // Listen on port set in environment variable or default to 3000
